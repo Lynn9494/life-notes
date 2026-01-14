@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="记录详情页：图片、信息与评论。" />
+    <title>详情 · 自然生活记录</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+      <div class="shell">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true"></div>
+          <div class="brand__text">
+            <div class="brand__title">自然生活记录</div>
+            <div class="brand__subtitle">清新疗愈 · 食谱 · 旅行 · 观鸟 · 植物</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <a class="nav__link" href="./index.html">首页</a>
+          <a class="nav__link" data-nav="recipes" href="./category.html?c=recipes">食谱</a>
+          <a class="nav__link" data-nav="travel" href="./category.html?c=travel">旅行</a>
+          <a class="nav__link" data-nav="birds" href="./category.html?c=birds">观鸟</a>
+          <a class="nav__link" data-nav="plants" href="./category.html?c=plants">植物</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <div class="shell">
+        <section class="section section--tight" aria-labelledby="title">
+          <div class="section__head section__head--row">
+            <div>
+              <div id="crumbs" class="crumbs muted"></div>
+              <h1 id="title" class="section__title">加载中…</h1>
+              <p id="subtitle" class="section__desc">请稍等</p>
+            </div>
+            <div class="section__actions">
+              <a id="backLink" class="btn btn--ghost" href="./index.html">返回</a>
+            </div>
+          </div>
+
+          <div id="gallery" class="gallery" aria-label="图片"></div>
+
+          <div class="panel">
+            <div id="meta" class="meta" aria-label="元信息"></div>
+            <div id="content" class="content" aria-label="具体信息"></div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="commentsTitle">
+          <div class="section__head">
+            <h2 id="commentsTitle" class="section__title">评论</h2>
+            <p class="section__desc">评论仅保存在你的浏览器里（localStorage）。</p>
+          </div>
+
+          <form id="commentForm" class="comment-form" novalidate>
+            <label class="field">
+              <span class="field__label">署名（可选）</span>
+              <input id="author" class="input" type="text" maxlength="24" placeholder="比如：未来的我" />
+            </label>
+            <label class="field">
+              <span class="field__label">评论内容</span>
+              <textarea
+                id="text"
+                class="textarea"
+                rows="3"
+                minlength="1"
+                maxlength="280"
+                placeholder="写下你看到的风、闻到的叶子、想到的味道…"
+                required
+              ></textarea>
+              <div class="field__hint muted">
+                <span id="charCount">0</span>/280
+              </div>
+            </label>
+            <div class="comment-form__actions">
+              <button class="btn btn--primary" type="submit">发布评论</button>
+              <button id="clearForm" class="btn btn--ghost" type="button">清空</button>
+            </div>
+            <div id="formError" class="form-error" role="alert" hidden></div>
+          </form>
+
+          <div id="comments" class="comments" aria-live="polite"></div>
+          <div id="noComments" class="empty" hidden>
+            <div class="empty__title">还没有评论</div>
+            <div class="empty__desc muted">来写第一条吧。</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer__inner">
+        <div class="muted">© <span id="year"></span> Linlan · 自然生活记录</div>
+        <div class="muted">纯静态 · 无后端</div>
+      </div>
+    </footer>
+
+    <script src="./assets/data.js"></script>
+    <script src="./assets/app.js"></script>
+    <script>
+      window.App && window.App.boot({ page: "item" });
+    </script>
+  </body>
+</html>
+

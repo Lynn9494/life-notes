@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="栏目列表：食谱、旅行、观鸟、植物。" />
+    <title>栏目 · 自然生活记录</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+      <div class="shell">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true"></div>
+          <div class="brand__text">
+            <div class="brand__title">自然生活记录</div>
+            <div class="brand__subtitle">清新疗愈 · 食谱 · 旅行 · 观鸟 · 植物</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <a class="nav__link" href="./index.html">首页</a>
+          <a class="nav__link" data-nav="recipes" href="./category.html?c=recipes">食谱</a>
+          <a class="nav__link" data-nav="travel" href="./category.html?c=travel">旅行</a>
+          <a class="nav__link" data-nav="birds" href="./category.html?c=birds">观鸟</a>
+          <a class="nav__link" data-nav="plants" href="./category.html?c=plants">植物</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <div class="shell">
+        <section class="section section--tight" aria-labelledby="title">
+          <div class="section__head section__head--row">
+            <div>
+              <h1 id="title" class="section__title">栏目</h1>
+              <p id="subtitle" class="section__desc">加载中…</p>
+            </div>
+            <a class="btn btn--ghost" href="./index.html">回到首页</a>
+          </div>
+
+          <div class="toolbar" aria-label="筛选与搜索">
+            <label class="field">
+              <span class="field__label">关键词</span>
+              <input
+                id="q"
+                class="input"
+                type="search"
+                placeholder="搜标题、地点、标签…"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field__label">标签</span>
+              <select id="tag" class="select">
+                <option value="">全部</option>
+              </select>
+            </label>
+
+            <div class="toolbar__right muted" id="count"></div>
+          </div>
+
+          <div id="grid" class="grid grid--3" aria-live="polite"></div>
+
+          <div id="empty" class="empty" hidden>
+            <div class="empty__title">这里暂时没有匹配的记录</div>
+            <div class="empty__desc muted">换个关键词或标签试试。</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer__inner">
+        <div class="muted">© <span id="year"></span> Linlan · 自然生活记录</div>
+        <div class="muted">评论保存在本机浏览器</div>
+      </div>
+    </footer>
+
+    <script src="./assets/data.js"></script>
+    <script src="./assets/app.js"></script>
+    <script>
+      window.App && window.App.boot({ page: "category" });
+    </script>
+  </body>
+</html>
+

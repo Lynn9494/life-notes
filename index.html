@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="个人生活记录：食谱、旅行、观鸟、植物。清新疗愈，自然系小站。"
+    />
+    <title>Linlan 的自然生活记录</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+      <div class="shell">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true"></div>
+          <div class="brand__text">
+            <div class="brand__title">自然生活记录</div>
+            <div class="brand__subtitle">清新疗愈 · 食谱 · 旅行 · 观鸟 · 植物</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <a class="nav__link is-active" href="./index.html">首页</a>
+          <a class="nav__link" href="./category.html?c=recipes">食谱</a>
+          <a class="nav__link" href="./category.html?c=travel">旅行</a>
+          <a class="nav__link" href="./category.html?c=birds">观鸟</a>
+          <a class="nav__link" href="./category.html?c=plants">植物</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <div class="shell">
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="hero__bg" aria-hidden="true"></div>
+          <div class="hero__content">
+            <h1 id="heroTitle" class="hero__title">把日子放进一片森林里</h1>
+            <p class="hero__desc">
+              这里记录我和食物、远方、羽毛与叶脉相遇的瞬间。你可以从四个栏目进入，也可以从下面的最新记录开始。
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="./category.html?c=travel">从旅行开始</a>
+              <a class="btn btn--ghost" href="#latest">看看最新</a>
+            </div>
+            <div class="hero__meta">
+              <div class="chip" aria-label="心情">🍃 清新</div>
+              <div class="chip" aria-label="节奏">☁️ 慢一点</div>
+              <div class="chip" aria-label="主题">🌿 自然系</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="sectionsTitle">
+          <div class="section__head">
+            <h2 id="sectionsTitle" class="section__title">四个小小入口</h2>
+            <p class="section__desc">每个栏目都能展示图片、名称、具体信息与评论。</p>
+          </div>
+
+          <div class="grid grid--4">
+            <a class="portal" href="./category.html?c=recipes">
+              <div class="portal__icon" aria-hidden="true">🍲</div>
+              <div class="portal__title">食谱</div>
+              <div class="portal__desc">把季节做成味道</div>
+            </a>
+            <a class="portal" href="./category.html?c=travel">
+              <div class="portal__icon" aria-hidden="true">🗺️</div>
+              <div class="portal__title">旅行</div>
+              <div class="portal__desc">走到风里去</div>
+            </a>
+            <a class="portal" href="./category.html?c=birds">
+              <div class="portal__icon" aria-hidden="true">🪶</div>
+              <div class="portal__title">观鸟</div>
+              <div class="portal__desc">听见翅膀的方向</div>
+            </a>
+            <a class="portal" href="./category.html?c=plants">
+              <div class="portal__icon" aria-hidden="true">🌱</div>
+              <div class="portal__title">植物</div>
+              <div class="portal__desc">把绿意养在身边</div>
+            </a>
+          </div>
+        </section>
+
+        <section id="latest" class="section" aria-labelledby="latestTitle">
+          <div class="section__head">
+            <h2 id="latestTitle" class="section__title">最新记录</h2>
+            <p class="section__desc">混合展示，点开进入详情页。</p>
+          </div>
+
+          <div id="latestGrid" class="grid grid--3" aria-live="polite"></div>
+        </section>
+
+        <section class="section" aria-labelledby="aboutTitle">
+          <div class="section__head">
+            <h2 id="aboutTitle" class="section__title">关于</h2>
+            <p class="section__desc">
+              这是一个纯静态网页：双击打开即可使用；评论会保存在你的浏览器里（仅本机）。
+            </p>
+          </div>
+          <div class="panel">
+            <p class="muted">
+              小提示：你之后如果想换成自己的照片，只要把图片放进 <code>assets/images/</code> 并在数据里替换路径即可。
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer__inner">
+        <div class="muted">© <span id="year"></span> Linlan · 自然生活记录</div>
+        <div class="muted">本地静态站点 · 无需联网</div>
+      </div>
+    </footer>
+
+    <script src="./assets/data.js"></script>
+    <script src="./assets/app.js"></script>
+    <script>
+      window.App && window.App.boot({ page: "home" });
+    </script>
+  </body>
+</html>
+
